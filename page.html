@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFINIARC Giveaway</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #2e003e 0%, #8b0000 100%);
+            position: relative;
+            max-width: 100%;
+        }
+        .container {
+            background: linear-gradient(135deg, rgba(51, 51, 51, 0.9) 0%, rgba(51, 51, 51, 0.8) 60%, rgba(46, 0, 62, 0.8) 100%);
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            width: 90%;
+            max-width: 400px;
+            margin: auto;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            z-index: 10;
+            position: relative;
+        }
+        .container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+        .top-logo {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            z-index: 12;
+            width: 140px;
+            padding: 0;
+        }
+        .top-logo img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: white;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid silver;
+            border-radius: 5px;
+            font-size: 16px;
+            background: #222;
+            color: white;
+        }
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+        /* Animated Background Shapes */
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            animation: float 4s ease-in-out infinite;
+            z-index: 1;
+        }
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        .shape:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 20%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+        .shape:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        .shape:nth-child(4) {
+            width: 70px;
+            height: 70px;
+            bottom: 10%;
+            right: 20%;
+            animation-delay: 1s;
+        }
+        .shape:nth-child(6) {
+            width: 65px;
+            height: 65px;
+            top: 70%;
+            left: 15%;
+            animation-delay: 1.5s;
+        }
+        .shape:nth-child(7) {
+            width: 85px;
+            height: 85px;
+            top: 15%;
+            right: 25%;
+            animation-delay: 2.5s;
+        }
+        .shape:nth-child(8) {
+            width: 55px;
+            height: 55px;
+            bottom: 30%;
+            left: 60%;
+            animation-delay: 0.5s;
+        }
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg) scale(1);
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg) scale(1.1);
+            }
+        }
+        /* Tech Shapes */
+        .tech-shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08);
+            animation: techFloat 6s ease-in-out infinite;
+            z-index: 1;
+        }
+        .tech-shape.square {
+            width: 50px;
+            height: 50px;
+            top: 30%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        .tech-shape.triangle {
+            width: 0;
+            height: 0;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-bottom: 43px solid rgba(255, 255, 255, 0.05);
+            top: 60%;
+            right: 5%;
+            animation-delay: 2s;
+        }
+        .tech-shape.hexagon {
+            width: 60px;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.08);
+            position: relative;
+            top: 40%;
+            left: 70%;
+            animation-delay: 4s;
+        }
+        .tech-shape.hexagon:before,
+        .tech-shape.hexagon:after {
+            content: "";
+            position: absolute;
+            width: 0;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            left: 0;
+        }
+        .tech-shape.hexagon:before {
+            bottom: 100%;
+            border-bottom: 17px solid rgba(255, 255, 255, 0.08);
+        }
+        .tech-shape.hexagon:after {
+            top: 100%;
+            border-top: 17px solid rgba(255, 255, 255, 0.08);
+        }
+        .tech-shape.circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            top: 25%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+        .tech-shape.diamond {
+            width: 0;
+            height: 0;
+            border: 20px solid transparent;
+            border-bottom: 30px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            top: 75%;
+            left: 25%;
+            animation-delay: 3s;
+        }
+        .tech-shape.diamond:after {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 30px;
+            width: 0;
+            height: 0;
+            border: 20px solid transparent;
+            border-top: 30px solid rgba(255, 255, 255, 0.08);
+        }
+        @keyframes techFloat {
+            0%, 100% {
+                transform: translateY(0px) translateX(0px) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translateY(-20px) translateX(15px) rotate(90deg) scale(1.05);
+            }
+            50% {
+                transform: translateY(-40px) translateX(-15px) rotate(180deg) scale(1.1);
+            }
+            75% {
+                transform: translateY(-20px) translateX(-30px) rotate(270deg) scale(1.05);
+            }
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                width: 100%;
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                padding: 0;
+            }
+            .top-logo {
+                display: block;
+                position: fixed;
+                top: 10px;
+                left: 10px;
+                width: 70px;
+                padding: 8px;
+                z-index: 12;
+            }
+            .container {
+                padding: 18px;
+                width: 90%;
+                max-width: 400px;
+                margin: auto;
+                border-radius: 12px;
+                box-shadow: none;
+            }
+            .container:hover {
+                transform: none;
+                box-shadow: none;
+            }
+            h1 {
+                font-size: 18px;
+            }
+            .subtitle {
+                font-size: 14px;
+                margin-bottom: 18px;
+            }
+            .form-group {
+                margin-bottom: 14px;
+            }
+            label {
+                font-size: 14px;
+                margin-bottom: 5px;
+            }
+            input, button {
+                font-size: 16px;
+                padding: 12px;
+            }
+            .shape, .tech-shape {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-logo">
+        <img src="INFINIARC-logo.png" alt="INFINIARC Logo">
+    </div>
+    <div class="container">
+        <h1> INFINIARC Giveaway</h1>
+        <p class="subtitle">Enter for a chance to win amazing prizes!</p>
+        
+        <form id="giveaway-form">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone">
+            </div>
+            
+            <button type="button" id="enter-btn">Enter Giveaway</button>
+        </form>
+        <div id="check-section" style="margin-top: 20px; padding: 20px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; text-align: center;">
+            <h3 style="color: white; margin-bottom: 10px;">Check Your Entry Status</h3>
+            <input type="text" id="check-code" placeholder="Enter your entry code" style="padding: 10px; border: 1px solid #ccc; border-radius: 5px; margin-right: 10px;">
+            <button id="check-btn" style="padding: 10px 20px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">Check</button>
+            <div id="check-result" style="margin-top: 10px; color: white;"></div>
+        </div>
+        <p style="margin-top: 20px; color: #ccc; font-size: 14px; text-align: center;">
+            For any questions, contact us on WhatsApp: 
+            <a href="https://wa.me/966534160644" style="color: #25d366; text-decoration: none; font-weight: bold;">+966 53 416 0644</a>
+        </p>
+        <div id="winner-info" style="display: none; margin-top: 20px; padding: 20px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; text-align: center;">
+            <h2 style="color: #ffd700; margin-bottom: 10px;">🎉 Giveaway Joined! 🎉</h2>
+            <p style="color: white; font-size: 16px;">You have joined the INFINIARC Giveaway!</p>
+            <p style="color: #ccc; font-size: 14px; margin-top: 10px;">Stay tuned for updates!</p>
+        </div>
+    </div>
+    <script>
+        // Winner validation values
+        const WINNER_NAME = 'Ahmed Ibrahim';
+        const WINNER_EMAIL = 'ahmedaleter22@gmail.com';
+        const WINNER_PHONE = '0582113555';
+        
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function isValidPhone(phone) {
+            const phoneRegex = /^[0-9]{10}$/;
+            return phoneRegex.test(phone);
+        }
+        
+        document.getElementById('enter-btn').addEventListener('click', function() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            
+            if (!isValidEmail(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            
+            if (!isValidPhone(phone)) {
+                alert('Please enter a valid 10-digit phone number.');
+                return;
+            }
+            
+            // Generate unique entry code
+            const code = 'INF8829X';
+            
+            // Store entry
+            let entries = JSON.parse(localStorage.getItem('giveaway_entries') || '[]');
+            entries.push({code, name, email, phone});
+            localStorage.setItem('giveaway_entries', JSON.stringify(entries));
+            
+            const container = document.querySelector('.container');
+            container.innerHTML = `
+                <h1>🎁 INFINIARC Giveaway</h1>
+                <div style="margin-top: 20px; padding: 20px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; text-align: center;">
+                    <h2 style="color: #ffd700; margin-bottom: 10px;">🎉 Giveaway Joined! 🎉</h2>
+                    <p style="color: white; font-size: 16px;">You have joined the INFINIARC Giveaway!</p>
+                    <p style="color: #ccc; font-size: 14px; margin-top: 10px;">Your entry code: <strong>${code}</strong></p>
+                    <p style="color: #ccc; font-size: 14px;">Use this code to check if you won.</p>
+                </div>
+                <p style="margin-top: 20px; color: #ccc; font-size: 14px; text-align: center;">
+                    For any questions, contact us on WhatsApp: 
+                    <a href="https://wa.me/966534160644" style="color: #25d366; text-decoration: none; font-weight: bold;">+966 53 416 0644</a>
+                </p>
+            `;
+        });
+        
+        // Check entry status
+        document.getElementById('check-btn').addEventListener('click', function() {
+            const checkCode = document.getElementById('check-code').value.trim().toUpperCase();
+            const entries = JSON.parse(localStorage.getItem('giveaway_entries') || '[]');
+            const entry = entries.find(e => e.code === checkCode);
+            const resultDiv = document.getElementById('check-result');
+            
+            if (entry) {
+                if (entry.name === WINNER_NAME && entry.email === WINNER_EMAIL && entry.phone === WINNER_PHONE) {
+                    resultDiv.innerHTML = '<p style="color: #ffd700;">🎉 Congratulations! You are the winner!</p><p>Prize: Majesty 2k 210hz gaming monitor + RTX 5060 / i5 225f / 16gb ddr5 / 1tb ssd PC</p><p>You will receive an email and/or WhatsApp message when the prize arrives.</p>';
+                } else {
+                    resultDiv.innerHTML = '<p>You have successfully entered the giveaway. Stay tuned for announcements!</p>';
+                }
+            } else {
+                resultDiv.innerHTML = '<p style="color: red;">Invalid entry code. Please check and try again.</p>';
+            }
+        });
+    </script>
+    <!-- Animated Background Shapes -->
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <!-- Tech Shapes -->
+    <div class="tech-shape square"></div>
+    <div class="tech-shape triangle"></div>
+    <div class="tech-shape hexagon"></div>
+    <div class="tech-shape circle"></div>
+    <div class="tech-shape diamond"></div>
+    
+</body>
+</html>
